@@ -1,4 +1,5 @@
 // 11. Average of N Array Elements
+
 #include <stdio.h>
 
 int main() {
@@ -17,3 +18,5 @@ int main() {
     printf("Average = %.2f\n", avg);
     return 0;
 }
+
+// REMINDER: Run  history -c && history -w  before leaving!
