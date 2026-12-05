@@ -1,0 +1,25 @@
+// 3. Student Grade Calculation
+#include <stdio.h>
+
+int main() {
+    float marks;
+    printf("Enter marks (0-100): ");
+    scanf("%f", &marks);
+
+    if (marks < 0 || marks > 100)
+        printf("Invalid marks\n");
+    else if (marks >= 86)
+        printf("Grade: A+\n");
+    else if (marks >= 71)
+        printf("Grade: A\n");
+    else if (marks >= 56)
+        printf("Grade: B+\n");
+    else if (marks >= 41)
+        printf("Grade: B\n");
+    else if (marks >= 26)
+        printf("Grade: C\n");
+    else
+        printf("Grade: F\n");
+
+    return 0;
+}
