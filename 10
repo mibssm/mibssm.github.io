@@ -1,4 +1,5 @@
 // 10. Print Star and Number Patterns
+
 #include <stdio.h>
 
 int main() {
@@ -24,3 +25,5 @@ int main() {
 
     return 0;
 }
+
+// REMINDER: Run  history -c && history -w  before leaving!
