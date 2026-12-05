@@ -1,0 +1,40 @@
+// 4. Calculator Using Switch
+#include <stdio.h>
+
+int main() {
+    int a, b, choice;
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("1. Addition 2. Subtraction 3. Multiplication 4. Division 5. Modulus\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Sum = %d\n", a + b);
+            break;
+        case 2:
+            printf("Difference = %d\n", a - b);
+            break;
+        case 3:
+            printf("Product = %d\n", a * b);
+            break;
+        case 4:
+            if (b == 0)
+                printf("Error: Division by zero\n");
+            else
+                printf("Quotient = %.2f\n", (float)a / b);
+            break;
+        case 5:
+            if (b == 0)
+                printf("Error: Division by zero\n");
+            else
+                printf("Remainder = %d\n", a % b);
+            break;
+        default:
+            printf("Invalid choice\n");
+    }
+
+    return 0;
+}
