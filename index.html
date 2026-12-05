@@ -1,0 +1,410 @@
+/* =========================================================================
+   PROGRAM 1: Largest of Three Numbers
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int a, b, c;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    if (a >= b && a >= c)
+        printf("Largest = %d\n", a);
+    else if (b >= a && b >= c)
+        printf("Largest = %d\n", b);
+    else
+        printf("Largest = %d\n", c);
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 2: Factorial of a Number
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    long long fact = 1;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        fact = fact * i;
+    }
+
+    printf("Factorial = %lld\n", fact);
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 3: Student Grade Calculation
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    float marks;
+    printf("Enter marks (0-100): ");
+    scanf("%f", &marks);
+
+    if (marks < 0 || marks > 100)
+        printf("Invalid marks\n");
+    else if (marks >= 86)
+        printf("Grade: A+\n");
+    else if (marks >= 71)
+        printf("Grade: A\n");
+    else if (marks >= 56)
+        printf("Grade: B+\n");
+    else if (marks >= 41)
+        printf("Grade: B\n");
+    else if (marks >= 26)
+        printf("Grade: C\n");
+    else
+        printf("Grade: F\n");
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 4: Calculator Using Switch
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int a, b, choice;
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("1. Addition 2. Subtraction 3. Multiplication 4. Division 5. Modulus\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Sum = %d\n", a + b);
+            break;
+        case 2:
+            printf("Difference = %d\n", a - b);
+            break;
+        case 3:
+            printf("Product = %d\n", a * b);
+            break;
+        case 4:
+            if (b == 0)
+                printf("Error: Division by zero\n");
+            else
+                printf("Quotient = %.2f\n", (float)a / b);
+            break;
+        case 5:
+            if (b == 0)
+                printf("Error: Division by zero\n");
+            else
+                printf("Remainder = %d\n", a % b);
+            break;
+        default:
+            printf("Invalid choice\n");
+    }
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 5: Roots of a Quadratic Equation (Compile with: gcc p5.c -lm)
+   ========================================================================= */
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double a, b, c, d, r1, r2, real, imag;
+    printf("Enter coefficients a, b and c: ");
+    scanf("%lf %lf %lf", &a, &b, &c);
+
+    d = b * b - 4 * a * c;
+
+    if (d > 0) {
+        r1 = (-b + sqrt(d)) / (2 * a);
+        r2 = (-b - sqrt(d)) / (2 * a);
+        printf("Roots are real and distinct: %.3lf and %.3lf\n", r1, r2);
+    } else if (d == 0) {
+        r1 = -b / (2 * a);
+        printf("Roots are real and equal: %.3lf and %.3lf\n", r1, r1);
+    } else {
+        real = -b / (2 * a);
+        imag = sqrt(-d) / (2 * a);
+        printf("Roots are imaginary: %.3lf+%.3lfi and %.3lf-%.3lfi\n", real, imag, real, imag);
+    }
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 6: Nth Fibonacci Number
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, a = 0, b = 1, c, i;
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    for (i = 1; i < n; i++) {
+        c = a + b;
+        a = b;
+        b = c;
+    }
+
+    printf("The %dth Fibonacci number is: %d\n", n, a);
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 7: Prime Number Check
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, i, flag = 0;
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    if (n <= 1)
+        flag = 1;
+
+    for (i = 2; i <= n / 2; i++) {
+        if (n % i == 0) {
+            flag = 1;
+            break;
+        }
+    }
+
+    if (flag == 0)
+        printf("%d is a prime number\n", n);
+    else
+        printf("%d is not a prime number\n", n);
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 8: Sum of Digits
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, sum = 0, rem;
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    while (n > 0) {
+        rem = n % 10;
+        sum = sum + rem;
+        n = n / 10;
+    }
+
+    printf("Sum of digits = %d\n", sum);
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 9: Reverse a Number & Check Palindrome
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, temp, rev = 0, rem;
+    printf("Enter a 4-digit number: ");
+    scanf("%d", &n);
+
+    temp = n;
+    while (temp > 0) {
+        rem = temp % 10;
+        rev = rev * 10 + rem;
+        temp = temp / 10;
+    }
+
+    printf("Reversed number = %d\n", rev);
+
+    if (n == rev)
+        printf("Palindrome\n");
+    else
+        printf("Not Palindrome\n");
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 10: Print Star and Number Patterns
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+    printf("Enter number of rows: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= i; j++) {
+            printf("* ");
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 11: Average of N Array Elements
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, i, a[100];
+    float sum = 0, avg;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    avg = sum / n;
+    printf("Average = %.2f\n", avg);
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 12: Linear Search in an Array
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int n, i, a[100], key, found = 0;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    for (i = 0; i < n; i++) {
+        if (a[i] == key) {
+            printf("Element found at position %d\n", i + 1);
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("Element not found\n");
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 13: Menu-Driven String Operations
+   ========================================================================= */
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int choice;
+    char s1[100], s2[100];
+
+    while (1) {
+        printf("\n1. Length 2. Concatenate 3. Compare 4. Copy 5. Substring 6. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 6)
+            break;
+
+        switch (choice) {
+            case 1:
+                printf("Enter string: ");
+                scanf("%s", s1);
+                printf("Length = %lu\n", strlen(s1));
+                break;
+            case 2:
+                printf("Enter two strings: ");
+                scanf("%s %s", s1, s2);
+                strcat(s1, s2);
+                printf("Concatenated string = %s\n", s1);
+                break;
+            case 3:
+                printf("Enter two strings: ");
+                scanf("%s %s", s1, s2);
+                if (strcmp(s1, s2) == 0)
+                    printf("Strings are equal\n");
+                else
+                    printf("Strings are not equal\n");
+                break;
+            case 4:
+                printf("Enter source string: ");
+                scanf("%s", s2);
+                strcpy(s1, s2);
+                printf("Copied string = %s\n", s1);
+                break;
+            case 5:
+                printf("Enter main string and substring: ");
+                scanf("%s %s", s1, s2);
+                if (strstr(s1, s2) != NULL)
+                    printf("Substring found\n");
+                else
+                    printf("Substring not found\n");
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+
+/* =========================================================================
+   PROGRAM 14: Matrix Addition
+   ========================================================================= */
+#include <stdio.h>
+
+int main() {
+    int a[10][10], b[10][10], sum[10][10];
+    int r, c, i, j;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    printf("Enter elements of Matrix 1:\n");
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter elements of Matrix 2:\n");
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            scanf("%d", &b[i][j]);
+
+    printf("Sum of matrices:\n");
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < c; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+            printf("%d ", sum[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
